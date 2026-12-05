@@ -12,9 +12,11 @@
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -421,6 +423,7 @@ def build_docx(
     matched_equipment: list[dict[str, Any]],
     findings: list[dict[str, Any]],
     out_path: Path,
+    include_audit_appendix: bool = True,
 ) -> None:
     doc = Document()
     info = tender["project_info"]
@@ -691,52 +694,53 @@ def build_docx(
         "3. 济南/山东本地化售后服务承诺：",
     )
 
-    # ---------------- Chapter 5: 评标专家视角防废标自检附录 ----------------
-    doc.add_page_break()
-    add_heading_styled(doc, "五、附录：评标专家视角防废标红灯体检报告（Step 4 · 内部审阅）", 1)
-    add_body_p(
-        doc,
-        "【注：本章为内部质量管控附录，正式封标导出时自动剔除】系统已模拟政府采购评标专家对本初稿执行全面扫描，拦截以下高危错漏：",
-    )
+    # ---------------- Chapter 5: 评标专家视角防废标自检附录（仅 draft 模式包含） ----------------
+    if include_audit_appendix:
+        doc.add_page_break()
+        add_heading_styled(doc, "五、附录：评标专家视角防废标红灯体检报告（Step 4 · 内部审阅）", 1)
+        add_body_p(
+            doc,
+            "【注：本章为内部质量管控附录，正式封标模式（--mode final）下自动剔除】系统已模拟政府采购评标专家对本初稿执行全面扫描，拦截以下高危错漏：",
+        )
 
-    f_tbl = doc.add_table(rows=len(findings) + 1, cols=4)
-    f_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-    set_table_borders(f_tbl)
-    f_headers = ["风险级别", "检查类别", "发现问题详情", "建议处理措施"]
-    f_widths = [Cm(2.0), Cm(3.2), Cm(6.0), Cm(5.8)]
-    mark_repeat_header(f_tbl.rows[0])
-    for i, h in enumerate(f_headers):
-        cell = f_tbl.rows[0].cells[i]
-        cell.width = f_widths[i]
-        set_cell_shading(cell, "7F1D1D")
-        set_cell_margins(cell, 85, 85, 80, 80)
-        style_run(cell.paragraphs[0].add_run(h), "微软雅黑", 9.0, True, (0xFF, 0xFF, 0xFF))
-
-    for idx, f in enumerate(findings, start=1):
-        row = f_tbl.rows[idx]
-        mark_cant_split(row)
-        sev = f["severity"]
-        sev_label = {"P0": "🔴 P0 阻断", "P1": "🟠 P1 高危", "P2": "🔵 P2 提示"}.get(sev, sev)
-        vals = [sev_label, f["category"], f["issue"], f["action"]]
-        for i, val in enumerate(vals):
-            cell = row.cells[i]
+        f_tbl = doc.add_table(rows=len(findings) + 1, cols=4)
+        f_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+        set_table_borders(f_tbl)
+        f_headers = ["风险级别", "检查类别", "发现问题详情", "建议处理措施"]
+        f_widths = [Cm(2.0), Cm(3.2), Cm(6.0), Cm(5.8)]
+        mark_repeat_header(f_tbl.rows[0])
+        for i, h in enumerate(f_headers):
+            cell = f_tbl.rows[0].cells[i]
             cell.width = f_widths[i]
-            set_cell_margins(cell, 70, 70, 80, 80)
-            p = cell.paragraphs[0]
-            color = (0x1F, 0x29, 0x37)
-            bold = i in (0, 1)
-            if i == 0:
-                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                if sev == "P0":
-                    set_cell_shading(cell, "FEE2E2")
-                    color = (0x99, 0x1B, 0x1B)
-                elif sev == "P1":
-                    set_cell_shading(cell, "FEF3C7")
-                    color = (0x92, 0x40, 0x0E)
-                else:
-                    set_cell_shading(cell, "DBEAFE")
-                    color = (0x1E, 0x40, 0xAF)
-            style_run(p.add_run(val), "宋体", 9.0, bold, color)
+            set_cell_shading(cell, "7F1D1D")
+            set_cell_margins(cell, 85, 85, 80, 80)
+            style_run(cell.paragraphs[0].add_run(h), "微软雅黑", 9.0, True, (0xFF, 0xFF, 0xFF))
+
+        for idx, f in enumerate(findings, start=1):
+            row = f_tbl.rows[idx]
+            mark_cant_split(row)
+            sev = f["severity"]
+            sev_label = {"P0": "🔴 P0 阻断", "P1": "🟠 P1 高危", "P2": "🔵 P2 提示"}.get(sev, sev)
+            vals = [sev_label, f["category"], f["issue"], f["action"]]
+            for i, val in enumerate(vals):
+                cell = row.cells[i]
+                cell.width = f_widths[i]
+                set_cell_margins(cell, 70, 70, 80, 80)
+                p = cell.paragraphs[0]
+                color = (0x1F, 0x29, 0x37)
+                bold = i in (0, 1)
+                if i == 0:
+                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    if sev == "P0":
+                        set_cell_shading(cell, "FEE2E2")
+                        color = (0x99, 0x1B, 0x1B)
+                    elif sev == "P1":
+                        set_cell_shading(cell, "FEF3C7")
+                        color = (0x92, 0x40, 0x0E)
+                    else:
+                        set_cell_shading(cell, "DBEAFE")
+                        color = (0x1E, 0x40, 0xAF)
+                style_run(p.add_run(val), "宋体", 9.0, bold, color)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_path))
@@ -1196,27 +1200,51 @@ function filterRows(mode, btn) {{
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="高校电测仪器招投标 AI 辅助流水线（Bid-AI Skills v2.0）")
+    parser.add_argument(
+        "--mode",
+        choices=("draft", "final"),
+        default="draft",
+        help="draft=内部审阅版（含防废标体检附录）；final=正式提交版（存在 P0 废标阻断项时拒绝导出）",
+    )
+    args = parser.parse_args()
+
     company = load_json(KB_DIR / "company_profile_template.json")
     tender = load_json(SAMPLES_DIR / "shandong_univ_lab_tender.json")
     datasheets = load_datasheets()
 
     matched_equipment = run_matching(tender, datasheets)
     findings = run_audit(tender, company, matched_equipment)
+    p0_blockers = [f for f in findings if f["severity"] == "P0"]
+
+    if args.mode == "final" and p0_blockers:
+        print(f"[BLOCKED] 正式封标门禁拦截：检出 {len(p0_blockers)} 项 P0 废标阻断风险，拒绝导出正式提交版！", file=sys.stderr)
+        for idx, blk in enumerate(p0_blockers, start=1):
+            print(f"  {idx}. [{blk['category']}] {blk['issue']}", file=sys.stderr)
+        sys.exit(2)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    docx_path = OUTPUT_DIR / "投标技术响应文件_Demo样例.docx"
+    docx_name = "投标技术响应文件_Demo样例.docx" if args.mode == "draft" else "投标技术响应文件_正式提交版.docx"
+    docx_path = OUTPUT_DIR / docx_name
     audit_md_path = OUTPUT_DIR / "废标风险与商机自检报告.md"
     html_path = OUTPUT_DIR / "可视化演示看板.html"
 
-    build_docx(tender, company, matched_equipment, findings, docx_path)
+    build_docx(
+        tender,
+        company,
+        matched_equipment,
+        findings,
+        docx_path,
+        include_audit_appendix=(args.mode == "draft"),
+    )
     build_audit_markdown(tender, matched_equipment, findings, audit_md_path)
     build_html_dashboard(tender, company, matched_equipment, findings, html_path)
 
-    print("Bid-AI Demo pipeline completed successfully!")
+    print(f"Bid-AI Demo pipeline completed successfully! (mode={args.mode})")
     print(f"  1. Word 标书样例 : {docx_path}")
     print(f"  2. 风险自检报告  : {audit_md_path}")
     print(f"  3. 离线演示看板  : {html_path}")
-    print(f"  - 拦截风险提醒总数: {len(findings)} (含 P0 阻断 {sum(1 for f in findings if f['severity']=='P0')} 项)")
+    print(f"  - 拦截风险提醒总数: {len(findings)} (含 P0 阻断 {len(p0_blockers)} 项)")
 
 
 if __name__ == "__main__":

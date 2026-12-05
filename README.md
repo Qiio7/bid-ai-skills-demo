@@ -33,12 +33,12 @@ flowchart LR
 
 | 模块路径 | 功能说明 | 核心风控 / 销售亮点 |
 |---|---|---|
-| `skills/00-global-rules.md` | 全局防幻觉与数据安全红线 | 查不到必标 `[待人工核对原厂彩页]`；禁止将真实底价传公网 |
-| `skills/01-tender-extract/SKILL.md` | 招标文件结构化解析 | `★` 废标项 / `▲` 扣分项 / 普通项三级拆解 + **疑似控标参数销售预警** |
-| `skills/02-spec-match-diff/SKILL.md` | 仪器参数比对与偏离表生成 | 对齐 R&S、固纬、日置等代理仪器规格书，自动区分正/无/负偏离并绑定彩页页码 |
-| `skills/03-service-plan-gen/SKILL.md` | 实施方案与本地化售后定制 | 针对山东高校实验室特点定制供货进度、现场校准验收与师生实操培训 |
-| `skills/04-bid-risk-audit/SKILL.md` | 评标专家视角防废标体检 | 校验报价大小写一致、历史学校名残留、原厂授权函要求、签章漏项 |
-| `skills/05-docx-render/SKILL.md` | 标准化 Word 标书渲染 | 基于 `python-docx` 自动套用规范版式、彩色状态表与页眉页脚 |
+| `skills/00-global-rules.md` | 全局防幻觉与数据安全总宪章（v2.0） | 7 条不可突破红线 + **电测仪器 6 大参数文字游戏/工况陷阱对照表** |
+| `skills/01-tender-extract/` | 招标文件解析与商机预警 + `references/trap_patterns.md` | 5 阶段提取 SOP、`★`/`▲`/普通分级、**6 大控标陷阱与销售破局话术库** |
+| `skills/02-spec-match-diff/` | 规格书比对与防幻觉偏离表 + `references/unit_conversion_rules.md` | 6 步决策树、量纲工况归一化、Few-Shot 防幻觉校准、选件成本预警 |
+| `skills/03-service-plan-gen/` | 高校实验室定制化实施与培训方案 | 院系课程→仪器实操映射矩阵、去套话禁词表、防越权商务占位符 |
+| `skills/04-bid-risk-audit/` | 评标专家视角防废标体检 + `references/disqualification_checklist.md` | 6 大审计维度 + **政府采购高频废标 20 条真实避坑 Checklist** |
+| `skills/05-docx-render/` | 标准化 Word 渲染与 `--mode final` 硬门禁 | 存在 P0 废标风险时强制拒绝导出正式版 + 自动化校验脚本 `validate_outputs.py` |
 
 ---
 
@@ -48,8 +48,14 @@ flowchart LR
 # 1. 安装依赖（仅需 python-docx）
 pip install python-docx
 
-# 2. 运行端到端 Demo 流水线
-python scripts/run_bid_pipeline.py
+# 2. 运行内部审阅草稿模式（含防废标红灯体检附录）
+python scripts/run_bid_pipeline.py --mode draft
+
+# 3. 测试正式提交封标硬门禁（若存在 P0 废标风险将直接阻断退出）
+python scripts/run_bid_pipeline.py --mode final
+
+# 4. 运行自动化回归校验（检查 Skills Frontmatter、知识库溯源、门禁与成品）
+python scripts/validate_outputs.py
 ```
 
 运行后将在 `output/` 目录生成 3 份可直接演示的文件：
