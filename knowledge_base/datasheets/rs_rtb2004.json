@@ -1,0 +1,51 @@
+{
+  "model_id": "RS-RTB2004",
+  "brand": "罗德与施瓦茨（Rohde & Schwarz）",
+  "model_name": "R&S RTB2004 数字示波器",
+  "category": "数字示波器",
+  "datasheet_ref": "R&S RTB2000 系列官方技术资料（Datasheet）",
+  "specs": {
+    "channels": {
+      "value": 4,
+      "unit": "通道",
+      "text": "4 模拟通道",
+      "page": "P.2"
+    },
+    "bandwidth_mhz": {
+      "standard": 70,
+      "upgradable_max": 300,
+      "options": [100, 200, 300],
+      "unit": "MHz",
+      "text": "标配 70 MHz，支持通过原厂软件许可（License）升级至 100 MHz / 200 MHz / 300 MHz",
+      "option_warning": "⚠️ 报价务必包含对应 200 MHz 带宽升级选件（如 RTB-B242），避免仅按 70 MHz 裸机报价导致漏配亏损！",
+      "page": "P.2"
+    },
+    "sample_rate_gsps": {
+      "interleaved": 2.5,
+      "per_channel": 1.25,
+      "unit": "GSa/s",
+      "text": "最高实时采样率 2.5 GSa/s（交替模式），全 4 通道同时开启时每通道 1.25 GSa/s",
+      "teaching_benefit": "高采样率可清晰还原高校单片机及高速数字电路实验中的瞬态毛刺信号",
+      "page": "P.3"
+    },
+    "adc_bits": {
+      "value": 10,
+      "unit": "bit",
+      "text": "采用 10-bit 模数转换器（ADC），相比传统 8-bit 示波器垂直分辨率提升 4 倍",
+      "teaching_benefit": "便于电子信息专业师生精确观测微弱传感器信号与电源纹波细节",
+      "page": "P.1"
+    },
+    "memory_depth_mpts": {
+      "per_channel": 10,
+      "interleaved": 20,
+      "optional_segmented": 160,
+      "unit": "Msample",
+      "text": "标配 10 Msample/通道（交替模式下 20 Msample），选配分段存储/历史功能最高可达 160 Msample",
+      "page": "P.3"
+    },
+    "display": {
+      "text": "10.1 英寸高分辨率电容触摸屏，支持手势缩放与教学投影演示",
+      "page": "P.1"
+    }
+  }
+}

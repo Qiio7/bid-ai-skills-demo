@@ -1,0 +1,31 @@
+{
+  "model_id": "HIOKI-IM3533",
+  "brand": "日本日置（HIOKI）",
+  "model_name": "IM3533 LCR 测试仪",
+  "category": "LCR测试仪",
+  "datasheet_ref": "HIOKI IM3533 系列官方技术规格书（Datasheet）",
+  "specs": {
+    "freq_range_khz": {
+      "min_hz": 0.001,
+      "max_khz": 200,
+      "dc_supported": true,
+      "text": "测试频率范围覆盖 DC 及 1 mHz ~ 200 kHz（5 位高分辨率设定）",
+      "teaching_benefit": "同时支持低频电解电容、常规电子元器件及高频电感/变压器参数教学测试",
+      "page": "P.4"
+    },
+    "basic_accuracy_pct": {
+      "value": 0.05,
+      "unit": "%",
+      "text": "阻抗（Z）基本测量精度高达 ±0.05% rdg.",
+      "teaching_benefit": "满足科研级与高年级测控/电子信息创新实验的高精度元器件表征需求",
+      "page": "P.4"
+    },
+    "speed_ms": {
+      "value": 2.0,
+      "unit": "ms",
+      "text": "最快基本测量速度可达 2 ms（典型值）",
+      "teaching_benefit": "大幅提升多批次实验元器件筛选与科研测试效率",
+      "page": "P.4"
+    }
+  }
+}

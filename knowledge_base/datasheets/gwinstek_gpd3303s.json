@@ -1,0 +1,36 @@
+{
+  "model_id": "GWI-GPD3303S",
+  "brand": "台湾固纬（GW Instek）",
+  "model_name": "GPD-3303S 可编程线性直流稳压电源",
+  "category": "直流稳压电源",
+  "datasheet_ref": "GW Instek GPD-X303S 系列官方规格书（Datasheet）",
+  "specs": {
+    "channels_output": {
+      "value": 3,
+      "text": "3 路独立输出：CH1/CH2 均为 0~30V / 0~3A；CH3 支持 2.5V / 3.3V / 5.0V 三档可选、最大电流 3A",
+      "teaching_benefit": "CH3 原生提供 3.3V/5.0V 逻辑电压，完美适配 STM32/ESP32/51 等高校主流实验板供电",
+      "page": "P.2"
+    },
+    "resolution_mv": {
+      "value": 1,
+      "current_ma": 1,
+      "unit": "mV / mA",
+      "text": "高分辨率数字面板控制，电压设定与显示分辨率 1 mV（5 位显示），电流分辨率 1 mA（4 位显示）",
+      "teaching_benefit": "远优于常规 10mV 电源，适合模拟电路微调与低功耗电路电流精确观测",
+      "page": "P.1"
+    },
+    "ripple_mvrms": {
+      "value": 1.0,
+      "current_marms": 3.0,
+      "unit": "mVrms",
+      "text": "电压纹波与噪声 ≤ 1 mVrms（5Hz~1MHz）；电流纹波 ≤ 3 mArms；线性/负载调整率 ≤ 0.01% + 3 mV",
+      "teaching_benefit": "极低输出纹波避免对高校精密运放及传感器采集实验引入额外电源干扰",
+      "page": "P.2"
+    },
+    "series_parallel": {
+      "supported": true,
+      "text": "内置一键自动跟踪串并联模式：串联模式最高输出 0~60V / 3A；并联模式最高输出 0~30V / 6A",
+      "page": "P.2"
+    }
+  }
+}

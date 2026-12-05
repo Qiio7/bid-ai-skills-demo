@@ -1,0 +1,184 @@
+{
+  "project_info": {
+    "project_name": "山东某高校电子信息创新实验室测试测量仪器采购项目（Demo模拟）",
+    "project_code": "SDGP-2026-DEMO-001",
+    "package_name": "A包：电子测量核心仪器",
+    "purchaser": "山东某高校电子信息工程学院",
+    "budget_limit_rmb": 480000,
+    "delivery_days": 20,
+    "warranty_years": 3,
+    "bid_deadline": "2026-12-20 09:00"
+  },
+  "scoring_summary": [
+    { "dimension": "价格部分", "weight": "30分", "rule": "采用低价优先法，满足招标文件要求且投标价格最低的为评标基准价" },
+    { "dimension": "技术参数响应", "weight": "40分", "rule": "★项为实质性条款，负偏离直接废标；▲项每负偏离1条扣3分，普通项每负偏离1条扣1分；正偏离择优加分" },
+    { "dimension": "实施方案与师生培训", "weight": "15分", "rule": "结合电子信息实验室课程与实操需求的安装调试、校准验收及培训计划" },
+    { "dimension": "售后服务与本地响应", "weight": "10分", "rule": "山东省内售后网点、响应时效、备用机保障及原厂质保支持" },
+    { "dimension": "同类高校业绩", "weight": "5分", "rule": "近三年山东省内高校同类测试测量仪器供货业绩（每份合同得1分，满分5分）" }
+  ],
+  "draft_quotation": {
+    "note": "【演示用虚拟报价】故意在总价汇总处设置 1,000 元差额，演示 Step 4 防废标审计自动拦截能力",
+    "items": [
+      { "name": "数字示波器", "model": "罗德与施瓦茨 R&S RTB2004（含200MHz选件）", "qty": 6, "unit_price": 42000 },
+      { "name": "可编程三路线性直流稳压电源", "model": "台湾固纬 GPD-3303S", "qty": 12, "unit_price": 4500 },
+      { "name": "高精度 LCR 测试仪", "model": "日本日置 IM3533", "qty": 2, "unit_price": 68000 }
+    ],
+    "draft_summary_table_total": 443000,
+    "draft_summary_table_chinese": "人民币肆拾肆万叁仟元整"
+  },
+  "draft_business_text_for_audit": "本公司完全响应山东某高校电子信息工程学院本次采购需求，承诺按时交付验收。感谢山东XX大学对本公司的信任，我司将全力保障B包项目的顺利实施。",
+  "equipment_requirements": [
+    {
+      "equip_no": "1",
+      "equip_name": "数字示波器",
+      "qty": 6,
+      "mapped_model_id": "RS-RTB2004",
+      "requirements": [
+        {
+          "clause": "1.1",
+          "level": "★",
+          "requirement": "模拟输入通道数 ≥ 4 通道。",
+          "spec_key": "channels",
+          "op": ">=",
+          "target": 4,
+          "proof_required": true
+        },
+        {
+          "clause": "1.2",
+          "level": "★",
+          "requirement": "模拟带宽 ≥ 200 MHz，满足高频信号与高速数字通信实验教学需求。",
+          "spec_key": "bandwidth_mhz",
+          "op": ">=",
+          "target": 200,
+          "proof_required": true
+        },
+        {
+          "clause": "1.3",
+          "level": "▲",
+          "requirement": "最高实时采样率 ≥ 2.0 GSa/s。",
+          "spec_key": "sample_rate_gsps",
+          "op": ">=",
+          "target": 2.0,
+          "proof_required": true
+        },
+        {
+          "clause": "1.4",
+          "level": "▲",
+          "requirement": "模数转换器（ADC）垂直分辨率 ≥ 8 bit。",
+          "spec_key": "adc_bits",
+          "op": ">=",
+          "target": 8,
+          "proof_required": true
+        },
+        {
+          "clause": "1.5",
+          "level": "普通",
+          "requirement": "标配存储深度 ≥ 10 Mpts/通道。",
+          "spec_key": "memory_depth_mpts",
+          "op": ">=",
+          "target": 10,
+          "proof_required": false
+        },
+        {
+          "clause": "1.6",
+          "level": "▲",
+          "requirement": "每台标配无源探头须随箱提供省级法定计量机构出具的 2 年内独立检定/校准证书。",
+          "spec_key": "probe_provincial_calibration_cert",
+          "op": "exists",
+          "target": true,
+          "proof_required": true
+        },
+        {
+          "clause": "1.7",
+          "level": "普通",
+          "requirement": "示波器机身须原生内置某品牌专有『一键云端实验成绩自动评分』菜单模块。",
+          "spec_key": "proprietary_cloud_grading_menu",
+          "op": "trap_check",
+          "target": true,
+          "proof_required": false,
+          "trap_hint": "疑似指向特定竞品专有生态软件的控标条款！建议销售提前拜访实验室老师了解真实教学痛点（是否仅需截屏/U盘导出或PC端联机），并在答疑澄清期沟通。"
+        }
+      ]
+    },
+    {
+      "equip_no": "2",
+      "equip_name": "可编程三路线性直流稳压电源",
+      "qty": 12,
+      "mapped_model_id": "GWI-GPD3303S",
+      "requirements": [
+        {
+          "clause": "2.1",
+          "level": "★",
+          "requirement": "三路独立输出，CH1/CH2 输出范围 0~30V / 0~3A，CH3 支持 3.3V/5V 常用嵌入式逻辑供电且电流 ≥ 3A。",
+          "spec_key": "channels_output",
+          "op": "match_text",
+          "target": true,
+          "proof_required": true
+        },
+        {
+          "clause": "2.2",
+          "level": "▲",
+          "requirement": "电压设定与显示分辨率 ≤ 10 mV，电流分辨率 ≤ 10 mA。",
+          "spec_key": "resolution_mv",
+          "op": "<=",
+          "target": 10,
+          "proof_required": true
+        },
+        {
+          "clause": "2.3",
+          "level": "▲",
+          "requirement": "输出电压纹波与噪声 ≤ 2 mVrms。",
+          "spec_key": "ripple_mvrms",
+          "op": "<=",
+          "target": 2.0,
+          "proof_required": true
+        },
+        {
+          "clause": "2.4",
+          "level": "普通",
+          "requirement": "支持主路一键自动串并联跟踪模式（串联最高 60V，并联最高 6A）。",
+          "spec_key": "series_parallel",
+          "op": "bool_true",
+          "target": true,
+          "proof_required": false
+        }
+      ]
+    },
+    {
+      "equip_no": "3",
+      "equip_name": "高精度 LCR 测试仪",
+      "qty": 2,
+      "mapped_model_id": "HIOKI-IM3533",
+      "requirements": [
+        {
+          "clause": "3.1",
+          "level": "★",
+          "requirement": "测试频率范围覆盖 10 Hz ~ 200 kHz。",
+          "spec_key": "freq_range_khz",
+          "op": "freq_cover",
+          "target_min_hz": 10,
+          "target_max_khz": 200,
+          "proof_required": true
+        },
+        {
+          "clause": "3.2",
+          "level": "▲",
+          "requirement": "阻抗（Z）基本测量精度优于或等于 ±0.1%。",
+          "spec_key": "basic_accuracy_pct",
+          "op": "<=",
+          "target": 0.1,
+          "proof_required": true
+        },
+        {
+          "clause": "3.3",
+          "level": "普通",
+          "requirement": "最快测量速度 ≤ 5 ms。",
+          "spec_key": "speed_ms",
+          "op": "<=",
+          "target": 5.0,
+          "proof_required": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>高校电测仪器 AI 招投标提效演示看板</title>
+<style>
+  :root {
+    --navy: #0f294a;
+    --blue: #2563eb;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f294a 0%, #1e40af 100%);
+    color: #fff;
+    padding: 28px 32px;
+  }
+  .hero-inner { max-width: 1280px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: .5px;
+    margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+  .hero-meta { font-size: 13.5px; color: #dbeafe; display: flex; flex-wrap: wrap; gap: 18px; }
+  .wrap { max-width: 1280px; margin: -18px auto 40px; padding: 0 20px; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 16px rgba(15,41,74,0.06);
+    border: 1px solid var(--border);
+  }
+  .kpi-label { font-size: 13px; color: var(--muted); }
+  .kpi-val { font-size: 28px; font-weight: 800; margin: 6px 0 4px; color: var(--navy); }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .kpi.good .kpi-val { color: #15803d; }
+  .kpi.warn .kpi-val { color: #b91c1c; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: 0 4px 10px rgba(15,41,74,0.18);
+  }
+  .panel {
+    display: none;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(15,41,74,0.05);
+  }
+  .panel.active { display: block; }
+  .panel h2 { margin: 0 0 12px; font-size: 18px; color: var(--navy); }
+  .hint-bar {
+    background: #eff6ff;
+    border-left: 4px solid var(--blue);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #1e3a8a;
+    margin-bottom: 16px;
+  }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .f-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .f-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #1f4e79;
+    color: #fff;
+    text-align: left;
+    padding: 10px 10px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  td {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 10px;
+    vertical-align: top;
+  }
+  tr:hover td { background: #f8fafc; }
+  .eq-name { font-weight: 600; color: var(--navy); }
+  .eq-model { font-size: 12px; color: var(--muted); }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+  .lvl-star { background: #fee2e2; color: #dc2626; }
+  .lvl-tri { background: #fef3c7; color: #d97706; }
+  .lvl-norm { background: #e2e8f0; color: #475569; }
+
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .st-positive { background: #dcfce7; color: #166534; }
+  .st-match { background: #dbeafe; color: #1d4ed8; }
+  .st-missing { background: #fee2e2; color: #b91c1c; }
+  .st-trap { background: #fef3c7; color: #b45309; }
+  .st-missing-text { color: #991b1b; font-weight: 600; background: #fff5f5; }
+  .st-trap-text { color: #92400e; font-weight: 600; background: #fffbeb; }
+  .proof-cell { font-size: 12px; color: #334155; }
+  .note-cell { font-size: 12px; color: #475569; }
+
+  .audit-grid { display: grid; gap: 12px; }
+  .audit-card {
+    border: 1px solid var(--border);
+    border-left-width: 5px;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #fff;
+  }
+  .audit-card.sev-p0 { border-left-color: #dc2626; background: #fffafa; }
+  .audit-card.sev-p1 { border-left-color: #f59e0b; background: #fffdf7; }
+  .audit-card.sev-p2 { border-left-color: #2563eb; background: #f8fbff; }
+  .audit-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .sev-badge { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; }
+  .sev-bg-p0 { background: #dc2626; }
+  .sev-bg-p1 { background: #d97706; }
+  .sev-bg-p2 { background: #2563eb; }
+  .audit-cat { font-weight: 700; color: var(--navy); }
+  .audit-issue { font-size: 13.5px; margin-bottom: 6px; }
+  .audit-action { font-size: 13px; color: #334155; }
+  .weight-chip { background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 6px; font-weight: 700; }
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .plan-box { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #f8fafc; }
+  .plan-box h3 { margin: 0 0 8px; font-size: 15px; color: var(--navy); }
+  .plan-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: #334155; }
+  .plan-box li { margin-bottom: 6px; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">高校电测仪器销售工程师 · AI 招投标提效原型（MVP Demo）</div>
+    <h1>山东某高校电子信息创新实验室测试测量仪器采购项目（Demo模拟）</h1>
+    <div class="hero-meta">
+      <span>📋 编号：SDGP-2026-DEMO-001（A包：电子测量核心仪器）</span>
+      <span>🏫 客户：山东某高校电子信息工程学院</span>
+      <span>💰 预算限价：¥480,000（核算报价：¥442,000）</span>
+      <span>🛡️ 核心原则：AI 做 80% 初筛排版 · 人把关 20% 关键签字</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">★ 实质性废标条款</div>
+      <div class="kpi-val">4 / 4</div>
+      <div class="kpi-sub">已全部匹配代理品牌公开规格书</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">技术正偏离（教学加分项）</div>
+      <div class="kpi-val">7 项</div>
+      <div class="kpi-sub">R&amp;S 10-bit ADC / 固纬 1mV / 日置 0.05%</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-label">防幻觉拦截 &amp; 控标预警</div>
+      <div class="kpi-val">2 项</div>
+      <div class="kpi-sub">查不到绝不瞎编 · 自动提醒销售澄清</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-label">Step 4 拦截 P0 废标隐患</div>
+      <div class="kpi-val">2 项</div>
+      <div class="kpi-sub">自动揪出报价差额与历史学校名残留</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('tab-diff', this)">① 技术偏离表自动比对（Step 2）</button>
+    <button class="tab-btn" onclick="showTab('tab-audit', this)">② 废标红灯体检与商机预警（Step 4）</button>
+    <button class="tab-btn" onclick="showTab('tab-extract', this)">③ 招标评分结构拆解（Step 1）</button>
+    <button class="tab-btn" onclick="showTab('tab-plan', this)">④ 高校定制实施与培训方案（Step 3）</button>
+  </div>
+
+  <div id="tab-diff" class="panel active">
+    <h2>技术规格偏离表（已对接罗德与施瓦茨 / 台湾固纬 / 日本日置规格库）</h2>
+    <div class="hint-bar">
+      <strong>演示亮点：</strong>点击下方筛选按钮，可一秒查看 <code>★ 废标项</code>、<code>正偏离亮点</code>，以及系统如何拦截知识库查不到的 <code>1.6 省级计量证书</code>（强制输出 <strong>[待人工核对原厂彩页]</strong>）并识别 <code>1.7 疑似竞品控标菜单</code>。
+    </div>
+    <div class="filters">
+      <button class="f-btn active" onclick="filterRows('all', this)">全部条款 (14)</button>
+      <button class="f-btn" onclick="filterRows('star', this)">仅看 ★ 实质性废标项 (4)</button>
+      <button class="f-btn" onclick="filterRows('positive', this)">仅看正偏离亮点 (7)</button>
+      <button class="f-btn" onclick="filterRows('alert', this)">仅看需人工核对 / 控标预警 (2)</button>
+    </div>
+    <div class="table-wrap">
+      <table id="diff-table">
+        <thead>
+          <tr>
+            <th>条文</th>
+            <th>级别</th>
+            <th>设备与拟投型号</th>
+            <th>招标技术要求</th>
+            <th>投标响应（自动溯源）</th>
+            <th>偏离判定</th>
+            <th>证明文件页码</th>
+            <th>销售 / 选件提示</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-level="★" data-status="match"><td><strong>1.1</strong></td><td><span class="badge lvl-star">★</span></td><td><div class="eq-name">数字示波器</div><div class="eq-model">R&amp;S RTB2004 数字示波器</div></td><td>模拟输入通道数 ≥ 4 通道。</td><td class="resp-cell st-match-text">4 模拟通道</td><td><span class="pill st-match">无偏离</span></td><td class="proof-cell">R&amp;S RTB2000 系列官方技术资料（Datasheet） P.2</td><td class="note-cell">指标完全响应，封标前附彩页划红线</td></tr><tr data-level="★" data-status="match"><td><strong>1.2</strong></td><td><span class="badge lvl-star">★</span></td><td><div class="eq-name">数字示波器</div><div class="eq-model">R&amp;S RTB2004 数字示波器</div></td><td>模拟带宽 ≥ 200 MHz，满足高频信号与高速数字通信实验教学需求。</td><td class="resp-cell st-match-text">标配 70 MHz，支持通过原厂软件许可（License）升级至 100 MHz / 200 MHz / 300 MHz</td><td><span class="pill st-match">无偏离</span></td><td class="proof-cell">R&amp;S RTB2000 系列官方技术资料（Datasheet） P.2</td><td class="note-cell">⚠️ 报价务必包含对应 200 MHz 带宽升级选件（如 RTB-B242），避免仅按 70 MHz 裸机报价导致漏配亏损！</td></tr><tr data-level="▲" data-status="positive"><td><strong>1.3</strong></td><td><span class="badge lvl-tri">▲</span></td><td><div class="eq-name">数字示波器</div><div class="eq-model">R&amp;S RTB2004 数字示波器</div></td><td>最高实时采样率 ≥ 2.0 GSa/s。</td><td class="resp-cell st-positive-text">最高实时采样率 2.5 GSa/s（交替模式），全 4 通道同时开启时每通道 1.25 GSa/s</td><td><span class="pill st-positive">正偏离</span></td><td class="proof-cell">R&amp;S RTB2000 系列官方技术资料（Datasheet） P.3</td><td class="note-cell">教学亮点：高采样率可清晰还原高校单片机及高速数字电路实验中的瞬态毛刺信号</td></tr><tr data-level="▲" data-status="positive"><td><strong>1.4</strong></td><td><span class="badge lvl-tri">▲</span></td><td><div class="eq-name">数字示波器</div><div class="eq-model">R&amp;S RTB2004 数字示波器</div></td><td>模数转换器（ADC）垂直分辨率 ≥ 8 bit。</td><td class="resp-cell st-positive-text">采用 10-bit 模数转换器（ADC），相比传统 8-bit 示波器垂直分辨率提升 4 倍</td><td><span class="pill st-positive">正偏离</span></td><td class="proof-cell">R&amp;S RTB2000 系列官方技术资料（Datasheet） P.1</td><td class="note-cell">教学亮点：便于电子信息专业师生精确观测微弱传感器信号与电源纹波细节</td></tr><tr data-level="普通" data-status="match"><td><strong>1.5</strong></td><td><span class="badge lvl-norm">普通</span></td><td><div class="eq-name">数字示波器</div><div class="eq-model">R&amp;S RTB2004 数字示波器</div></td><td>标配存储深度 ≥ 10 Mpts/通道。</td><td class="resp-cell st-match-text">标配 10 Msample/通道（交替模式下 20 Msample），选配分段存储/历史功能最高可达 160 Msample</td><td><span class="pill st-match">无偏离</span></td><td class="proof-cell">参考 R&amp;S RTB2000 系列官方技术资料（Datasheet） P.3</td><td class="note-cell">指标完全响应，封标前附彩页划红线</td></tr><tr data-level="▲" data-status="missing"><td><strong>1.6</strong></td><td><span class="badge lvl-tri">▲</span></td><td><div class="eq-name">数字示波器</div><div class="eq-model">R&amp;S RTB2004 数字示波器</div></td><td>每台标配无源探头须随箱提供省级法定计量机构出具的 2 年内独立检定/校准证书。</td><td class="resp-cell st-missing-text">[待人工核对原厂彩页]（知识库未收录该项条款证明材料，系统已拦截自动补全，严禁编造）</td><td><span class="pill st-missing">待人工核对</span></td><td class="proof-cell">[待补充原厂彩页/第三方计量校准方案]</td><td class="note-cell">⚠️ 建议商务核实是否需额外预算做第三方省级计量检定</td></tr><tr data-level="普通" data-status="trap"><td><strong>1.7</strong></td><td><span class="badge lvl-norm">普通</span></td><td><div class="eq-name">数字示波器</div><div class="eq-model">R&amp;S RTB2004 数字示波器</div></td><td>示波器机身须原生内置某品牌专有『一键云端实验成绩自动评分』菜单模块。</td><td class="resp-cell st-trap-text">[待人工核对原厂彩页] 知识库未见该专有菜单功能，需人工确认是否走等效方案或澄清。</td><td><span class="pill st-trap">疑似控标/待确认</span></td><td class="proof-cell">需销售与实验室老师沟通确认</td><td class="note-cell">💡 商机预警：疑似指向特定竞品专有生态软件的控标条款！建议销售提前拜访实验室老师了解真实教学痛点（是否仅需截屏/U盘导出或PC端联机），并在答疑澄清期沟通。</td></tr><tr data-level="★" data-status="match"><td><strong>2.1</strong></td><td><span class="badge lvl-star">★</span></td><td><div class="eq-name">可编程三路线性直流稳压电源</div><div class="eq-model">GPD-3303S 可编程线性直流稳压电源</div></td><td>三路独立输出，CH1/CH2 输出范围 0~30V / 0~3A，CH3 支持 3.3V/5V 常用嵌入式逻辑供电且电流 ≥ 3A。</td><td class="resp-cell st-match-text">3 路独立输出：CH1/CH2 均为 0~30V / 0~3A；CH3 支持 2.5V / 3.3V / 5.0V 三档可选、最大电流 3A</td><td><span class="pill st-match">无偏离</span></td><td class="proof-cell">GW Instek GPD-X303S 系列官方规格书（Datasheet） P.2</td><td class="note-cell">指标完全响应，封标前附彩页划红线</td></tr><tr data-level="▲" data-status="positive"><td><strong>2.2</strong></td><td><span class="badge lvl-tri">▲</span></td><td><div class="eq-name">可编程三路线性直流稳压电源</div><div class="eq-model">GPD-3303S 可编程线性直流稳压电源</div></td><td>电压设定与显示分辨率 ≤ 10 mV，电流分辨率 ≤ 10 mA。</td><td class="resp-cell st-positive-text">高分辨率数字面板控制，电压设定与显示分辨率 1 mV（5 位显示），电流分辨率 1 mA（4 位显示）</td><td><span class="pill st-positive">正偏离</span></td><td class="proof-cell">GW Instek GPD-X303S 系列官方规格书（Datasheet） P.1</td><td class="note-cell">教学亮点：远优于常规 10mV 电源，适合模拟电路微调与低功耗电路电流精确观测</td></tr><tr data-level="▲" data-status="positive"><td><strong>2.3</strong></td><td><span class="badge lvl-tri">▲</span></td><td><div class="eq-name">可编程三路线性直流稳压电源</div><div class="eq-model">GPD-3303S 可编程线性直流稳压电源</div></td><td>输出电压纹波与噪声 ≤ 2 mVrms。</td><td class="resp-cell st-positive-text">电压纹波与噪声 ≤ 1 mVrms（5Hz~1MHz）；电流纹波 ≤ 3 mArms；线性/负载调整率 ≤ 0.01% + 3 mV</td><td><span class="pill st-positive">正偏离</span></td><td class="proof-cell">GW Instek GPD-X303S 系列官方规格书（Datasheet） P.2</td><td class="note-cell">教学亮点：极低输出纹波避免对高校精密运放及传感器采集实验引入额外电源干扰</td></tr><tr data-level="普通" data-status="match"><td><strong>2.4</strong></td><td><span class="badge lvl-norm">普通</span></td><td><div class="eq-name">可编程三路线性直流稳压电源</div><div class="eq-model">GPD-3303S 可编程线性直流稳压电源</div></td><td>支持主路一键自动串并联跟踪模式（串联最高 60V，并联最高 6A）。</td><td class="resp-cell st-match-text">内置一键自动跟踪串并联模式：串联模式最高输出 0~60V / 3A；并联模式最高输出 0~30V / 6A</td><td><span class="pill st-match">无偏离</span></td><td class="proof-cell">参考 GW Instek GPD-X303S 系列官方规格书（Datasheet） P.2</td><td class="note-cell">指标完全响应，封标前附彩页划红线</td></tr><tr data-level="★" data-status="positive"><td><strong>3.1</strong></td><td><span class="badge lvl-star">★</span></td><td><div class="eq-name">高精度 LCR 测试仪</div><div class="eq-model">IM3533 LCR 测试仪</div></td><td>测试频率范围覆盖 10 Hz ~ 200 kHz。</td><td class="resp-cell st-positive-text">测试频率范围覆盖 DC 及 1 mHz ~ 200 kHz（5 位高分辨率设定）</td><td><span class="pill st-positive">正偏离</span></td><td class="proof-cell">HIOKI IM3533 系列官方技术规格书（Datasheet） P.4</td><td class="note-cell">教学亮点：同时支持低频电解电容、常规电子元器件及高频电感/变压器参数教学测试</td></tr><tr data-level="▲" data-status="positive"><td><strong>3.2</strong></td><td><span class="badge lvl-tri">▲</span></td><td><div class="eq-name">高精度 LCR 测试仪</div><div class="eq-model">IM3533 LCR 测试仪</div></td><td>阻抗（Z）基本测量精度优于或等于 ±0.1%。</td><td class="resp-cell st-positive-text">阻抗（Z）基本测量精度高达 ±0.05% rdg.</td><td><span class="pill st-positive">正偏离</span></td><td class="proof-cell">HIOKI IM3533 系列官方技术规格书（Datasheet） P.4</td><td class="note-cell">教学亮点：满足科研级与高年级测控/电子信息创新实验的高精度元器件表征需求</td></tr><tr data-level="普通" data-status="positive"><td><strong>3.3</strong></td><td><span class="badge lvl-norm">普通</span></td><td><div class="eq-name">高精度 LCR 测试仪</div><div class="eq-model">IM3533 LCR 测试仪</div></td><td>最快测量速度 ≤ 5 ms。</td><td class="resp-cell st-positive-text">最快基本测量速度可达 2 ms（典型值）</td><td><span class="pill st-positive">正偏离</span></td><td class="proof-cell">参考 HIOKI IM3533 系列官方技术规格书（Datasheet） P.4</td><td class="note-cell">教学亮点：大幅提升多批次实验元器件筛选与科研测试效率</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tab-audit" class="panel">
+    <h2>评标专家视角防废标体检报告（共检出 7 项提醒）</h2>
+    <div class="hint-bar">
+      <strong>真实业务痛点：</strong>标书翻车往往不是仪器不行，而是“总价算错 1000 元”、“复制上份标书漏删学校名/包号”、“漏报 200MHz 选件导致亏损”或“忘记提前向原厂报备授权书”。系统在导出封标前自动拦截！
+    </div>
+    <div class="audit-grid">
+      <div class="audit-card sev-p0"><div class="audit-head"><span class="sev-badge sev-bg-p0">P0 废标阻断</span><span class="audit-cat">报价一致性（废标红线）</span></div><div class="audit-issue">分项报价自动核算总计为 ¥442,000，与《开标一览表》草稿总价 ¥443,000 存在 ¥1,000 差额！</div><div class="audit-action"><strong>建议动作：</strong>立即统一《分项报价表》《开标一览表》小写与中文大写金额，避免开标现场唱标异常或废标。</div></div><div class="audit-card sev-p0"><div class="audit-head"><span class="sev-badge sev-bg-p0">P0 废标阻断</span><span class="audit-cat">历史标书复制粘贴残留（高频翻车点）</span></div><div class="audit-issue">疑似残留占位/历史高校名『山东XX大学』；本项目为 A 包，但商务草稿中出现『B包』字样。</div><div class="audit-action"><strong>建议动作：</strong>执行全文关键词替换排查（高校全称、项目编号、分包号），杜绝串标/错包风险。</div></div><div class="audit-card sev-p1"><div class="audit-head"><span class="sev-badge sev-bg-p1">P1 高危预警</span><span class="audit-cat">代理选件漏报利润预警</span></div><div class="audit-issue">条款 1.2（R&amp;S RTB2004 数字示波器）：标准机型带宽 70 MHz，响应 200 MHz 须配软件升级选件。</div><div class="audit-action"><strong>建议动作：</strong>核算成本时务必计入 200 MHz 带宽升级 License，防止中标后倒贴选件费用。</div></div><div class="audit-card sev-p1"><div class="audit-head"><span class="sev-badge sev-bg-p1">P1 高危预警</span><span class="audit-cat">防幻觉拦截 / 待人工核对项</span></div><div class="audit-issue">条款 1.6（数字示波器，▲项）：知识库未查到『省级计量院2年校准证书』依据，已拦截AI编造。</div><div class="audit-action"><strong>建议动作：</strong>人工核对原厂彩页及第三方计量成本；若招标坚持要求，须在报价中计入计量检定费用。</div></div><div class="audit-card sev-p1"><div class="audit-head"><span class="sev-badge sev-bg-p1">P1 高危预警</span><span class="audit-cat">销售商机 / 疑似控标参数预警</span></div><div class="audit-issue">条款 1.7（数字示波器）：要求特定专有『一键云端实验成绩自动评分』菜单。</div><div class="audit-action"><strong>建议动作：</strong>建议销售提前拜访电子信息实验室老师核实是否为刚需，或通过答疑澄清排除排他性条款。</div></div><div class="audit-card sev-p1"><div class="audit-head"><span class="sev-badge sev-bg-p1">P1 高危预警</span><span class="audit-cat">代理商原厂授权缺失提醒</span></div><div class="audit-issue">『罗德与施瓦茨（R&amp;S）本项目原厂授权书及售后承诺函』当前状态为待申请。</div><div class="audit-action"><strong>建议动作：</strong>需提前向原厂渠道申请项目报备，建议至少提前 5 个工作日提交原厂渠道报备，避免被竞争对手抢先报备锁单。</div></div><div class="audit-card sev-p2"><div class="audit-head"><span class="sev-badge sev-bg-p2">P2 人工复核</span><span class="audit-cat">封标前人工签字盖章 Checklist</span></div><div class="audit-issue">请人工逐项核验：封面公章、开标一览表签字盖章、法人授权书日期及身份证复印件、技术偏离表末页盖章、原厂彩页红线标注、全文骑缝章及电子投标 CA 签章。</div><div class="audit-action"><strong>建议动作：</strong>由销售工程师与商务专员双人交叉复核后提交。</div></div>
+    </div>
+  </div>
+
+  <div id="tab-extract" class="panel">
+    <h2>招标文件评分标准拆解（Step 1）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>评分维度</th><th>权重</th><th>评分规则与应标重点</th></tr>
+        </thead>
+        <tbody><tr><td><strong>价格部分</strong></td><td><span class="weight-chip">30分</span></td><td>采用低价优先法，满足招标文件要求且投标价格最低的为评标基准价</td></tr><tr><td><strong>技术参数响应</strong></td><td><span class="weight-chip">40分</span></td><td>★项为实质性条款，负偏离直接废标；▲项每负偏离1条扣3分，普通项每负偏离1条扣1分；正偏离择优加分</td></tr><tr><td><strong>实施方案与师生培训</strong></td><td><span class="weight-chip">15分</span></td><td>结合电子信息实验室课程与实操需求的安装调试、校准验收及培训计划</td></tr><tr><td><strong>售后服务与本地响应</strong></td><td><span class="weight-chip">10分</span></td><td>山东省内售后网点、响应时效、备用机保障及原厂质保支持</td></tr><tr><td><strong>同类高校业绩</strong></td><td><span class="weight-chip">5分</span></td><td>近三年山东省内高校同类测试测量仪器供货业绩（每份合同得1分，满分5分）</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tab-plan" class="panel">
+    <h2>高校电子信息实验室定制化实施、培训与本地化售后（Step 3）</h2>
+    <div class="plan-grid">
+      <div class="plan-box">
+        <h3>📦 供货与到货验收（20天内）</h3>
+        <ul>
+          <li>济南本地专车直达实验室指定楼层，避开高校考试周与假期。</li>
+          <li>现场完成 R&amp;S RTB2004 的 200MHz 带宽软件 License 激活及通电自检。</li>
+          <li>全程配合高校国资处固定资产清点、贴标与验收签字流程。</li>
+        </ul>
+      </div>
+      <div class="plan-box">
+        <h3>🎓 电子信息师生实操培训</h3>
+        <ul>
+          <li><strong>R&amp;S RTB2004</strong>：10-bit 微小纹波测量、I2C/UART/SPI 单片机总线解码、FFT 频谱入门。</li>
+          <li><strong>固纬 GPD-3303S</strong>：3.3V/5V 嵌入式供电、一键串并联与 OVP/OCP 过流保护防烧板教学。</li>
+          <li><strong>日置 IM3533</strong>：开/短路清零补偿、四端开尔文测试夹具规范实操。</li>
+        </ul>
+      </div>
+      <div class="plan-box">
+        <h3>🛠️ 济南/山东本地化售后保障</h3>
+        <ul>
+          <li><strong>2 小时</strong>电话/远程响应，山东省内 <strong>24 小时</strong>工程师上门。</li>
+          <li>质保期内若主设备返厂维修超过3个工作日，可协调提供同等级备用样机，保障高校实验教学不断档（具体条款以公司正式承诺为准）</li>
+          <li>质保承诺：[待公司商务确认：标准原厂质保/延保年限]</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    同步已自动生成规范 Word 标书初稿：<code>output/投标技术响应文件_Demo样例.docx</code> ｜ 演示数据已脱敏，正式投标以原厂彩页及人工终审为准
+  </div>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function filterRows(mode, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#diff-table tbody tr').forEach(tr => {
+    const lvl = tr.dataset.level;
+    const st = tr.dataset.status;
+    let show = true;
+    if (mode === 'star') show = (lvl === '★');
+    else if (mode === 'positive') show = (st === 'positive');
+    else if (mode === 'alert') show = (st === 'missing' || st === 'trap');
+    tr.style.display = show ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "company_name": "济南金力通电子设备有限公司（Demo示例模板）",
+  "region": "山东省济南市",
+  "service_coverage": "覆盖山东省内16地市高校及科研院所实验室",
+  "authorized_brands": [
+    "罗德与施瓦茨（Rohde & Schwarz）",
+    "台湾固纬（GW Instek）",
+    "美国力科（Teledyne LeCroy）",
+    "日本日置（HIOKI）",
+    "台湾华仪（EEC）",
+    "飞础科",
+    "优利德（UNI-T）"
+  ],
+  "local_service_sla": {
+    "phone_response_hours": 2,
+    "onsite_response_hours_sd": 24,
+    "backup_unit_support": "质保期内若主设备返厂维修超过3个工作日，可协调提供同等级备用样机，保障高校实验教学不断档（具体条款以公司正式承诺为准）",
+    "warranty_default": "[待公司商务确认：标准原厂质保/延保年限]"
+  },
+  "qualification_checklist": [
+    { "item": "营业执照副本扫描件（加盖公章）", "status": "ready", "note": "从公司标准资质库调用" },
+    { "item": "近三个月依法缴纳税收与社会保障资金证明", "status": "check_date", "note": "封标前须核验日期在开标前6个月内" },
+    { "item": "信用中国 / 中国政府采购网无重大违法失信记录截图", "status": "check_date", "note": "建议开标前3个工作日内重新截取" },
+    { "item": "法定代表人身份证明及授权委托书", "status": "check_date", "note": "核对委托日期、被授权人身份证号与签章" },
+    { "item": "罗德与施瓦茨（R&S）本项目原厂授权书及售后承诺函", "status": "pending", "note": "需提前向原厂渠道申请项目报备" },
+    { "item": "台湾固纬（GW Instek）原厂授权书/代理资质", "status": "ready", "note": "年度代理资质可用，确认是否需单项目授权" },
+    { "item": "日本日置（HIOKI）原厂授权书/代理资质", "status": "ready", "note": "核对是否要求单项目盖章原件" }
+  ],
+  "sample_cases_placeholder": [
+    "[示例占位] 山东省内某重点本科高校电子信息工程综合实验室建设（示波器/电源批量供货）",
+    "[示例占位] 山东省内某理工类院校电工电子基础实验教学中心升级改造项目"
+  ]
+}
